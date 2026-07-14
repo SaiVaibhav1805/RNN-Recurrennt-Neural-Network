@@ -1,0 +1,39 @@
+w0->input+RNN cell
+w1->RNN cell + RNN cell
+w2->RNN cell+ RNN cell
+
+
+for Language translation: (t = timestamp)
+t=0 -> e1,o
+t=1 -> e2,o1
+t=2 -> e3,o2
+t=3 -> e4,o3
+
+Types of RNN:
+-> many to many  Eg: language translation, parts of speech
+-> many to one   Eg: Sentiment Analysis (sad,happy or any other emotion) , spam or ham
+-> one to many   Eg: Image captioning.
+-> one to one    Eg: word to word understanding
+
+
+
+Forward propagation through time : 
+The input sequence is processed one time step at a time.
+At each time step t, the RNN takes the current input xt and the previous hidden state ht−1
+It computes the new hidden state ht,which stores information from both the current input and the past sequence.
+The hidden state is then used to generate the output yt
+ (if required).
+The same set of weights and biases are shared across all time steps, allowing the network to learn sequential patterns.
+This process continues until the final element of the sequence is processed.
+
+Backward propagation: 
+After completing the forward pass, the loss is computed by comparing the predicted outputs with the actual outputs.
+The RNN is then unrolled through time, and gradients are propagated backward from the last time step to the first.
+The error at each time step contributes to the gradients of the shared weights and biases.
+Since the same parameters are reused at every time step, the gradients from all time steps are summed together.
+Using gradient descent (or an optimizer such as Adam), the network updates the weights and biases to minimize the loss.
+BPTT enables the RNN to learn long-term dependencies in sequential data, 
+although it may suffer from vanishing or exploding gradients, which are commonly addressed using LSTM or GRU networks.
+
+LSTM:
+
